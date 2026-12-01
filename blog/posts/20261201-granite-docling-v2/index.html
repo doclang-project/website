@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D7GR6ENE8G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-D7GR6ENE8G');
+</script>
+
+<title>Granite Docling V2: The First DocLang-Native Vision-Language Model — DocLang Blog</title>
+<meta name="description" content="Granite Docling V2 is IBM's new DocLang-native vision-language model family, built by the Docling team.">
+<link rel="icon" href="/logos/doclang_v3_sail.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/blog/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="DocLang home">
+    <img class="nav-logomark" src="/logos/doclang_v3_sail.svg" alt="DocLang"/>
+    &nbsp;&nbsp;DocLang
+  </a>
+  <ul class="nav-links">
+    <li><a href="/viewer/">Viewer</a></li>
+    <li><a href="/blog/" aria-current="page">Blog</a></li>
+    <li class="nav-hide-mobile"><a href="https://github.com/doclang-project/doclang/">Specification</a></li>
+    <li class="nav-hide-mobile"><a href="https://github.com/doclang-project" rel="noopener">GitHub</a></li>
+    <li><a href="/#cta" class="nav-cta">Get started</a></li>
+  </ul>
+</nav>
+
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+  <div class="container">
+    <a class="article-back" href="/blog/">← Back to blog</a>
+    <div class="article-kicker">Ecosystem</div>
+    <h1>Granite Docling V2: The First DocLang-Native Vision-Language Model</h1>
+    <div class="article-meta">
+      <span>December 1, 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<article class="article-body">
+  <div class="container">
+
+    <p>Built by IBM's Docling team, <strong>Granite Docling V2</strong> is the first DocLang-native vision-language model (VLM) family: two models trained to read a page and write it back out in DocLang directly.</p>
+
+    <figure class="article-figure">
+      <img src="any-page-in-doclang-out.webp" alt="Diagram titled 'Any page in. DocLang out.' A sample page on the left is labeled by element type — heading, text, table, picture, formula, caption. An arrow through Granite Docling V2 leads to the resulting DocLang XML on the right, with matching tags for each element." loading="lazy">
+      <figcaption>Granite Docling V2 reads page images and natively outputs DocLang.</figcaption>
+    </figure>
+
+    <h2>Convert documents with it today</h2>
+
+    <p>The family ships in two sizes. The <a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">2B</a> model is the most accurate, built to capture page layout precisely and handle dense pages, tables, and formulas — the complexity of papers, reports, forms, and slides. The <a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m">500M</a> model is built for scale: it converts 18.49 pages per second on a single GPU, with accuracy close to the 2B model's, looking closer only where a page actually needs it. Pick the size that fits your throughput and accuracy budget — both run through Transformers, vLLM, or MLX.</p>
+
+    <p>A single <code>&lt;doclang&gt;</code> prompt reads a full page; task-specific prompts such as <code>&lt;ocr&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;formula&gt;</code>, and <code>&lt;layout&gt;</code> target one element type at a time.</p>
+
+    <h2>State of the art, by design</h2>
+
+    <p>Using DocLang, Granite Docling V2 tops the field among document-conversion models — the 2B model outperforms competing models more than twice its size. The comparison ran across ten independent benchmarks, with ground truth re-annotated so every model, DocLang-native or not, is held to the same standard.</p>
+
+    <p>Getting there took more than scale. Both models go through a staged training process — starting from general vision-language alignment, moving into document-specific pretraining and fine-tuning, and finishing with reinforcement learning on the model's own generated DocLang — each stage closing the gap between what the model predicts and an actually valid, well-formed DocLang page. The <a href="https://arxiv.org/abs/2611.37727">technical report</a> walks through the full pipeline and the per-benchmark results.</p>
+
+    <p>Try the models on <a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">Hugging Face</a>, play with them in the <a href="https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground">online playground</a>, or read the <a href="https://arxiv.org/abs/2611.37727">technical report</a> for training and evaluation details.</p>
+
+  </div>
+</article>
+
+<div class="article-footer">
+  <div class="container">
+    <a class="btn-secondary" href="/blog/">← Back to all posts</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <ul class="footer-links">
+    <li><a href="/">DocLang</a></li>
+    <li><a href="/viewer/">Viewer</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="https://github.com/doclang-project/doclang/">Specification</a></li>
+    <li><a href="https://github.com/doclang-project" rel="noopener">GitHub</a></li>
+    <li><a href="https://enrollment.lfx.linuxfoundation.org?project=doclang-specification">Working group</a></li>
+    <li><a href="https://www.linuxfoundation.org/">Linux Foundation</a></li>
+  </ul>
+  <span class="footer-copy">© Contributors to DocLang Specification, a Joint Development Foundation Project · Open standard</span>
+</footer>
+
+</body>
+</html>

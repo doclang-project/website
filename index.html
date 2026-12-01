@@ -99,6 +99,58 @@ body {
 
 .nav-cta:hover { background: var(--color-brand-mid) !important; }
 
+/* ── ANNOUNCE BAR — temporary, remove after 2026-12-15 ──────────────────── */
+.announce-bar {
+  position: relative;
+  z-index: var(--z-nav);
+  background: var(--color-brand);
+  color: var(--color-ink-on-dark);
+}
+
+.announce-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+.announce-bar-link {
+  color: var(--color-ink-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.announce-bar-link:hover { color: var(--color-accent-bright); }
+
+.announce-bar-close {
+  position: absolute;
+  top: 50%;
+  right: var(--space-md);
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-ink-2-on-dark);
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+  padding: var(--space-3xs);
+}
+
+.announce-bar-close:hover { color: var(--color-ink-on-dark); }
+
+.announce-bar.is-dismissed { display: none; }
+
+@media (max-width: 640px) {
+  .announce-bar-close { position: static; transform: none; margin-left: var(--space-2xs); }
+}
+
 /* ── SHARED ───────────────────────────────────────────────────────────── */
 .container {
   max-width: 1100px;
@@ -1345,6 +1397,22 @@ h1, h2, h3 {
 </style>
 </head>
 <body>
+
+<!-- TEMPORARY ANNOUNCEMENT BANNER — remove after 2026-12-15 -->
+<div class="announce-bar" id="announce-bar">
+  <div class="announce-bar-inner">
+    <span>Granite Docling V2 — the first DocLang-native vision-language model family — is here.</span>
+    <a class="announce-bar-link" href="/blog/posts/20261201-granite-docling-v2/">Read the announcement →</a>
+  </div>
+  <button class="announce-bar-close" aria-label="Dismiss announcement" onclick="document.getElementById('announce-bar').classList.add('is-dismissed'); try { sessionStorage.setItem('announce-bar-dismissed', '1'); } catch (e) {}">&times;</button>
+</div>
+<script>
+  try {
+    if (sessionStorage.getItem('announce-bar-dismissed') === '1') {
+      document.getElementById('announce-bar').classList.add('is-dismissed');
+    }
+  } catch (e) {}
+</script>
 
 <!-- NAV — N5 condensed -->
 <nav class="nav" aria-label="Main navigation">
