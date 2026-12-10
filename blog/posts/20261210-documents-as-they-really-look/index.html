@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D7GR6ENE8G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-D7GR6ENE8G');
+</script>
+
+<title>Documents as They Really Look — DocLang Blog</title>
+<meta name="description" content="Whether tilted, in perspective, or several sheets in one shot, DocLang now captures documents as they really are.">
+<link rel="icon" href="/logos/doclang_v3_sail.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/blog/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="DocLang home">
+    <img class="nav-logomark" src="/logos/doclang_v3_sail.svg" alt="DocLang"/>
+    &nbsp;&nbsp;DocLang
+  </a>
+  <ul class="nav-links">
+    <li><a href="/viewer/">Viewer</a></li>
+    <li><a href="/blog/" aria-current="page">Blog</a></li>
+    <li class="nav-hide-mobile"><a href="https://github.com/doclang-project/doclang/">Specification</a></li>
+    <li class="nav-hide-mobile"><a href="https://github.com/doclang-project" rel="noopener">GitHub</a></li>
+    <li><a href="/#cta" class="nav-cta">Get started</a></li>
+  </ul>
+</nav>
+
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+  <div class="container">
+    <a class="article-back" href="/blog/">← Back to blog</a>
+    <div class="article-kicker">Specification</div>
+    <h1>Documents as They Really Look</h1>
+    <div class="article-meta">
+      <span>December 10, 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<article class="article-body">
+  <div class="container">
+
+    <p>Real documents rarely arrive as clean, upright scans. They may be photographed at an angle, in perspective, or with several sheets in one shot. <a href="https://github.com/doclang-project/doclang/releases/tag/v0.12.0">DocLang 0.12</a> can now capture such documents as they are, instead of forcing every element into an upright box.</p>
+
+    <figure class="article-figure">
+      <img src="trace-playback.webp" alt="Animation in the DocLang Viewer with two panes side by side. Left, Original: a darkened photo of a printed paper's first page lying at an angle on a wooden desk; its elements light up one after another in reading order, each outlined by a tilted quadrilateral inside the dashed outline of the sheet. Right, paged Preview: the same page is rebuilt from the DocLang markup alone as it is read, each element drawn into its tilted quadrilateral." loading="lazy">
+      <figcaption>A document photographed at an angle, in the DocLang Viewer: original input alongside rendered DocLang.</figcaption>
+    </figure>
+
+    <h2>Quad locations</h2>
+
+    <p>An element's location could so far only be an upright bounding box, given by 4 <code>&lt;location&gt;</code> values. It can now also be any convex quadrilateral (or, for brevity, quad), given by 8: its four corners, clockwise from the top-left corner of the content as read upright. The content is understood as an upright rectangle mapped onto the quad by a perspective transformation, so a single location captures rotation, slant, and perspective. Corners may even lie outside the page, e.g. when a tilted element reaches past the edge of the photo.</p>
+
+    <p>In the DocLang Viewer, quads can be edited directly: drag a corner to fix perspective, or the rotate handle to fix rotation.</p>
+
+    <figure class="article-figure">
+      <img src="quad-editing.webp" alt="Close-up of a selected table on a tilted sheet, outlined by a green quad with square handles on its corners and a round rotate handle above it." loading="lazy">
+      <figcaption>Editing a quad: corner handles and a rotate handle.</figcaption>
+    </figure>
+
+    <h2>Surfaces</h2>
+
+    <p>The new <code>&lt;surface&gt;</code> element represents a physical surface — a sheet of paper, a screen, a sign, or each of the two pages of a book spread. A surface has its own location and contains the elements on it, so a page image showing several sheets describes each as a surface of its own. Content that continues from one sheet to the next is joined with <code>&lt;thread&gt;</code>, just like content split across columns or pages.</p>
+
+    <p>In a photo of two sheets, for example, a paragraph starts at the bottom of the left sheet and continues on the right one. Selecting it links both fragments in the original, while the flowing preview reads it as one paragraph.</p>
+
+    <figure class="article-figure">
+      <img src="cross-surface-paragraph.webp" alt="Side-by-side view in the DocLang Viewer. Left: the photo of two sheets, each outlined as a surface, with a dashed line labelled 'fragmented content' connecting a paragraph fragment at the bottom of the left sheet to its continuation on the right sheet. Right: the flowing preview, showing the 'Ground truth' paragraph as one continuous, highlighted paragraph." loading="lazy">
+      <figcaption>One paragraph, two sheets: the fragments are linked in the original and joined in the flowing preview.</figcaption>
+    </figure>
+
+    <h2>Try it out</h2>
+
+    <p>The DocLang Viewer now supports all of this, plus more improvements. <a href="/viewer/">Try it</a>, or read the <a href="https://github.com/doclang-project/doclang/">specification</a> and the <a href="https://github.com/doclang-project/doclang/releases/tag/v0.12.0">0.12 release notes</a> for all details.</p>
+
+  </div>
+</article>
+
+<div class="article-footer">
+  <div class="container">
+    <a class="btn-secondary" href="/blog/">← Back to all posts</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <ul class="footer-links">
+    <li><a href="/">DocLang</a></li>
+    <li><a href="/viewer/">Viewer</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="https://github.com/doclang-project/doclang/">Specification</a></li>
+    <li><a href="https://github.com/doclang-project" rel="noopener">GitHub</a></li>
+    <li><a href="https://enrollment.lfx.linuxfoundation.org?project=doclang-specification">Working group</a></li>
+    <li><a href="https://www.linuxfoundation.org/">Linux Foundation</a></li>
+  </ul>
+  <span class="footer-copy">© Contributors to DocLang Specification, a Joint Development Foundation Project · Open standard</span>
+</footer>
+
+</body>
+</html>
