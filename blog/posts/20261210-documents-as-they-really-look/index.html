@@ -65,7 +65,9 @@
 
     <h2>Quad locations</h2>
 
-    <p>An element's location could so far only be an upright bounding box, given by 4 <code>&lt;location&gt;</code> values. It can now also be any convex quadrilateral (or, for brevity, quad), given by 8: its four corners, clockwise from the top-left corner of the content as read upright. The content is understood as an upright rectangle mapped onto the quad by a perspective transformation, so a single location captures rotation, slant, and perspective. Corners may even lie outside the page, e.g. when a tilted element reaches past the edge of the photo.</p>
+    <p>An element's location could so far only be an upright bounding box, given by 4 <code>&lt;location&gt;</code> values. It can now also be any convex quadrilateral (or, for brevity, quad), given by 8: its four corners, clockwise from the top-left corner of the content as read upright. The content is understood as an upright rectangle mapped onto the quad by a perspective transformation, so a single location can capture rotation, slant, and perspective. Corners may even lie outside the page, e.g. when a tilted element reaches past the edge of the photo.</p>
+
+    <p>And since every semantic element can have a location of its own, this works per element: in the photo above, the side stamp running up the margin has its own quad, turned a further 90° against the text next to it.</p>
 
     <p>In the DocLang Viewer, quads can be edited directly: drag a corner to fix perspective, or the rotate handle to fix rotation.</p>
 
@@ -76,18 +78,16 @@
 
     <h2>Surfaces</h2>
 
-    <p>The new <code>&lt;surface&gt;</code> element represents a physical surface — a sheet of paper, a screen, a sign, or each of the two pages of a book spread. A surface has its own location and contains the elements on it, so a page image showing several sheets describes each as a surface of its own. Content that continues from one sheet to the next is joined with <code>&lt;thread&gt;</code>, just like content split across columns or pages.</p>
-
-    <p>In a photo of two sheets, for example, a paragraph starts at the bottom of the left sheet and continues on the right one. Selecting it links both fragments in the original, while the flowing preview reads it as one paragraph.</p>
+    <p>The new <code>&lt;surface&gt;</code> element represents a physical surface — a sheet of paper, a screen, a sign, or each of the two pages of a book spread. A surface has its own location and contains the elements on it, so each sheet in a page image can be described as a surface of its own. Content that continues from one surface to another can be joined with <code>&lt;thread&gt;</code>, just like content split across columns or pages.</p>
 
     <figure class="article-figure">
-      <img src="cross-surface-paragraph.webp" alt="Side-by-side view in the DocLang Viewer. Left: the photo of two sheets, each outlined as a surface, with a dashed line labelled 'fragmented content' connecting a paragraph fragment at the bottom of the left sheet to its continuation on the right sheet. Right: the flowing preview, showing the 'Ground truth' paragraph as one continuous, highlighted paragraph." loading="lazy">
-      <figcaption>One paragraph, two sheets: the fragments are linked in the original and joined in the flowing preview.</figcaption>
+      <img src="cross-surface-paragraph.webp" alt="Side-by-side view in the DocLang Viewer. Left: the photo of two sheets, each outlined as a surface, and the three fragments of one paragraph, at the bottom of the left sheet and on the right sheet, linked by dashed lines labelled 'fragmented content'. Right: the flowing preview, showing the 'Ground truth' paragraph as one continuous paragraph, with the selected fragment highlighted." loading="lazy">
+      <figcaption>Split across two surfaces, yet retained as a single paragraph.</figcaption>
     </figure>
 
     <h2>Try it out</h2>
 
-    <p>The DocLang Viewer now supports all of this, plus more improvements. <a href="/viewer/">Try it</a>, or read the <a href="https://github.com/doclang-project/doclang/">specification</a> and the <a href="https://github.com/doclang-project/doclang/releases/tag/v0.12.0">0.12 release notes</a> for all details.</p>
+    <p>The DocLang Viewer now supports all of this, plus more improvements. <a href="/viewer/?sample=2611.37727-real-world">Try it</a>, or read the <a href="https://github.com/doclang-project/doclang/">specification</a> and the <a href="https://github.com/doclang-project/doclang/releases/tag/v0.12.0">0.12 release notes</a> for all details.</p>
 
   </div>
 </article>
