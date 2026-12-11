@@ -329,7 +329,20 @@
   white-space: nowrap;
 }
 
+.eco-provider--join { border-style: dashed; }
+
+.eco-provider-initial--join {
+  background: none;
+  border: 1px dashed var(--color-accent-deep);
+  color: var(--color-accent-deep);
+  font-family: var(--font-body);
+}
+
+.eco-provider--join .eco-provider-products { color: var(--color-accent-deep); font-weight: 500; }
+
 /* Card reached from the marquee */
+.eco-join { scroll-margin-top: 84px; }
+.eco-join:target { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
 .eco-card { scroll-margin-top: 84px; }
 .eco-card:target { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
 
