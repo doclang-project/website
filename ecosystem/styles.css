@@ -72,6 +72,12 @@
 .eco-card-logo--abbyy svg { height: 20px; }
 .eco-card-logo--hs svg    { height: 24px; }
 
+.eco-card-mark {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
 /* Text placeholder for adopters without a logo in the repo */
 .eco-card-initial {
   display: inline-flex;
